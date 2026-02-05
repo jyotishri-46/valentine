@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nocturne for Ankit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- PAGE 1 – EGG / PASSWORD -->
+  <section id="page1" class="page active">
+    <div class="center">
+      <div class="egg-zone">
+        <div id="eggWrap" class="egg-wrap">
+          <svg id="eggSvg" width="180" height="240" viewBox="0 0 180 240">
+            <defs>
+              <radialGradient id="eggGrad" cx="50%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffd6e2"/>
+                <stop offset="100%" stop-color="#b44b63"/>
+              </radialGradient>
+              <filter id="eggGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="10" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- whole egg -->
+            <g id="eggWhole">
+              <ellipse cx="90" cy="120" rx="70" ry="95"
+                       fill="url(#eggGrad)" filter="url(#eggGlow)"/>
+            </g>
+
+            <!-- cracks -->
+            <g id="eggCracks" class="hidden">
+              <path d="M60 80 L88 115 L70 150" stroke="#7a1e2f" stroke-width="2" fill="none"/>
+              <path d="M110 80 L93 110 L118 150" stroke="#7a1e2f" stroke-width="2" fill="none"/>
+            </g>
+
+            <!-- left shell -->
+            <g id="shellLeft" class="shell hidden">
+              <path d="M90 120 C40 120, 20 60, 60 30 C10 120, 30 190, 80 210 Z"
+                    fill="url(#eggGrad)"/>
+            </g>
+
+            <!-- right shell -->
+            <g id="shellRight" class="shell hidden">
+              <path d="M90 120 C140 120, 160 60, 120 30 C170 120, 150 190, 100 210 Z"
+                    fill="url(#eggGrad)"/>
+            </g>
+          </svg>
+        </div>
+
+        <div id="passwordCard" class="password-card hidden">
+          <input id="password" placeholder="First date (DD-MM-YYYY)" />
+          <button id="unlockBtn">Unlock</button>
+          <small id="err"></small>
+        </div>
+      </div>
+
+      <p class="hint">Tap the egg 5 times 🥚</p>
+    </div>
+  </section>
+
+  <!-- PAGE 2 – GIFT BOX + NOTE "baby" -->
+  <section id="page2" class="page">
+    <div class="center">
+      <div class="gift-wrap">
+        <svg id="giftSvg" width="260" height="290" viewBox="0 0 200 240">
+          <defs>
+            <linearGradient id="giftBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#7b001c"/>
+              <stop offset="100%" stop-color="#2a000d"/>
+            </linearGradient>
+            <linearGradient id="giftRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ff4a6f"/>
+              <stop offset="100%" stop-color="#ffb0c4"/>
+            </linearGradient>
+          </defs>
+
+          <!-- box body (bigger, solid) -->
+          <rect x="35" y="95" width="130" height="100" rx="12"
+                fill="url(#giftBodyGrad)" stroke="#ff7996" stroke-width="1.2"/>
+
+          <!-- vertical ribbon -->
+          <rect x="95" y="95" width="20" height="100" fill="url(#giftRibbonGrad)"/>
+
+          <!-- lid group (for animation) -->
+          <g id="giftLid">
+            <rect x="30" y="70" width="140" height="32" rx="10"
+                  fill="#3a0010" stroke="#ff7996" stroke-width="1.2"/>
+            <!-- lid ribbon -->
+            <rect x="95" y="70" width="20" height="32" fill="url(#giftRibbonGrad)"/>
+          </g>
+
+          <!-- note that will pop up -->
+          <g id="giftNote" class="hidden">
+            <rect x="70" y="35" width="60" height="40" rx="6"
+                  fill="#fff6f8" stroke="#ff9ab4" stroke-width="1"/>
+            <text x="100" y="61" text-anchor="middle"
+                  fill="#7b0018" font-family="Georgia" font-size="16">
+              baby
+            </text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="words">
+        <span>LOVE</span>
+        <span>POSSESSIVE</span>
+        <span>JEALOUSY</span>
+        <span>OBSESSION</span>
+        <span>STALKING</span>
+      </div>
+
+      <button class="arrow" id="toLove">➜</button>
+    </div>
+  </section>
+
+  <!-- PAGE 3 – PHOTOS + SMS + MUSIC -->
+  <section id="page3" class="page">
+    <div class="center">
+      <div class="slider" id="slider">
+        <button id="prevBtn" class="nav-btn">❮</button>
+        <img id="img" src="pic1.jpg" alt="us" />
+        <button id="nextBtn" class="nav-btn">❯</button>
+      </div>
+
+      <p class="sms" id="smsText"></p>
+
+      <div class="floating-hearts" id="heartField"></div>
+
+      <div id="heartBtn" class="heart-btn">🖤</div>
+      <button class="arrow" id="toVal">➜</button>
+    </div>
+  </section>
+
+  <!-- PAGE 4 – VALENTINE -->
+  <section id="page4" class="page">
+    <div class="center">
+      <h1>Ankit… will you be my Valentine, my jaan? 😌💖</h1>
+
+      <div class="btns">
+        <button id="yesBtn">YES 😍</button>
+        <button id="noBtn">NO 😭</button>
+      </div>
+
+      <img id="meme" class="hidden" alt="meme" />
+      <p id="finalMsg"></p>
+    </div>
+  </section>
+
+  <!-- MUSIC -->
+  <audio id="a1" src="gehra-hua.mp3" loop></audio>
+  <audio id="a2" src="song2.mp3" loop></audio>
+  <audio id="a3" src="song3.mp3" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* DEFAULT BODY */
+body{
+  min-height:100vh;
+  background:#020005;
+  color:#eee;
+  font-family: "Georgia", serif;
+  overflow-x:hidden;
+}
+
+/* PAGE 1 – deep wine spotlight (egg) */
+#page1{
+  background:
+    radial-gradient(800px 480px at 50% 15%, rgba(190,0,70,.7), transparent 55%),
+    radial-gradient(900px 540px at 15% 90%, rgba(10,0,25,.9), transparent 60%),
+    linear-gradient(180deg, #05000c, #020005);
+}
+
+/* PAGE 2 – blood red vignette (gift box) */
+#page2{
+  background:
+    radial-gradient(900px 520px at 50% 0%, rgba(210,0,60,.8), transparent 55%),
+    radial-gradient(900px 520px at 0% 100%, rgba(40,0,15,.95), transparent 60%),
+    radial-gradient(900px 520px at 100% 100%, rgba(8,0,8,.98), transparent 60%),
+    linear-gradient(180deg, #180008, #020004);
+}
+
+/* PAGE 3 – purple romantic glow (photos) */
+#page3{
+  background:
+    radial-gradient(900px 520px at 50% 0%, rgba(170,40,110,.8), transparent 55%),
+    radial-gradient(900px 520px at 50% 100%, rgba(45,0,35,.9), transparent 60%),
+    linear-gradient(180deg, #160017, #050006);
+}
+
+/* PAGE 4 – almost black with red halo (Valentine) */
+#page4{
+  background:
+    radial-gradient(600px 380px at 50% 25%, rgba(160,0,60,.7), transparent 55%),
+    linear-gradient(180deg, #040006, #010003);
+}
+
+.page{
+  min-height:100vh;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:24px;
+  opacity:0;
+  transition:opacity .6s ease;
+}
+.page.active{
+  display:flex;
+  opacity:1;
+}
+.center{
+  max-width:720px;
+  margin:0 auto;
+}
+
+/* PAGE 1 – Egg */
+.egg-zone{
+  position:relative;
+  width:220px;
+  height:300px;
+  margin:0 auto;
+}
+.egg-wrap{
+  cursor:pointer;
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+  50%{transform:translateY(-10px);}
+}
+.hidden{display:none;}
+
+.shell{
+  animation:fallApart 1s ease forwards;
+}
+@keyframes fallApart{
+  0%{transform:translateY(0) rotate(0); opacity:1;}
+  100%{transform:translateY(220px) rotate(25deg); opacity:0.9;}
+}
+
+.hint{
+  opacity:.9;
+  margin-top:14px;
+  font-size:16px;
+}
+
+/* Password card popping from egg */
+.password-card{
+  position:absolute;
+  top:110px;
+  left:50%;
+  transform:translateX(-50%) translateY(40px) scale(.85);
+  opacity:0;
+  padding:14px 16px;
+  border-radius:18px;
+  background:rgba(10,0,10,.86);
+  backdrop-filter: blur(10px);
+  box-shadow:0 0 24px rgba(255,0,90,.55);
+  transition:.5s ease;
+}
+.password-card.show{
+  opacity:1;
+  transform:translateX(-50%) translateY(-20px) scale(1);
+}
+.password-card input{
+  padding:10px 12px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+  background:#1b000a;
+  color:#eee;
+}
+.password-card button{
+  margin-left:8px;
+  padding:10px 14px;
+  border-radius:12px;
+  border:none;
+  background:crimson;
+  color:#fff;
+  cursor:pointer;
+}
+.password-card small{
+  display:block;
+  margin-top:6px;
+  color:#ff7a9a;
+}
+
+/* shake wrong password */
+@keyframes shake{
+  0%{transform:translateX(-4px);}
+  25%{transform:translateX(4px);}
+  50%{transform:translateX(-4px);}
+  75%{transform:translateX(4px);}
+  100%{transform:translateX(0);}
+}
+
+/* PAGE 2 – Gift box */
+.gift-wrap{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin-bottom:10px;
+}
+#giftSvg{
+  animation:float 4s infinite;
+}
+
+/* floating words on page 2 */
+.words span{
+  position:absolute;
+  opacity:.2;
+  color:#fbe6ec;
+  letter-spacing:5px;
+  text-transform:uppercase;
+  font-size:14px;
+  filter:blur(1px);
+  animation:drift 18s linear infinite;
+}
+.words span:nth-child(1){top:8%; left:5%;}
+.words span:nth-child(2){top:25%; left:70%;}
+.words span:nth-child(3){top:60%; left:12%;}
+.words span:nth-child(4){top:72%; left:68%;}
+.words span:nth-child(5){top:45%; left:45%;}
+@keyframes drift{
+  from{transform:translateX(-40px);}
+  to{transform:translateX(40px);}
+}
+
+/* arrow button */
+.arrow{
+  margin-top:28px;
+  font-size:30px;
+  background:none;
+  border:none;
+  color:#ff4a6f;
+  cursor:pointer;
+  animation:pulse 1.8s infinite;
+}
+@keyframes pulse{
+  50%{transform:scale(1.2);}
+}
+
+/* PAGE 3 – slider */
+.slider{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  justify-content:center;
+  margin-top:8px;
+}
+.slider img{
+  width:230px;
+  height:310px;
+  object-fit:cover;
+  border-radius:18px;
+  box-shadow:0 0 22px rgba(255,0,90,.65);
+}
+.nav-btn{
+  background:none;
+  border:none;
+  color:crimson;
+  font-size:28px;
+  cursor:pointer;
+}
+@media(max-width:600px){
+  .slider img{
+    width:72vw;
+    height:auto;
+  }
+  .nav-btn{font-size:22px;}
+}
+
+/* SMS text */
+.sms{
+  margin:18px 0;
+  line-height:1.7;
+  opacity:.95;
+  font-size:14px;
+}
+
+/* floating hearts background */
+.floating-hearts{
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  bottom:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:-1;
+}
+.heart-float{
+  position:absolute;
+  font-size:14px;
+  color:#ff7a9a;
+  animation:heartFloat 8s linear infinite;
+  opacity:0.5;
+}
+@keyframes heartFloat{
+  0%{transform:translateY(100%); opacity:0;}
+  20%{opacity:0.7;}
+  100%{transform:translateY(-20%); opacity:0;}
+}
+
+/* heart button */
+.heart-btn{
+  font-size:38px;
+  cursor:pointer;
+  margin-bottom:8px;
+  animation:float 2s infinite;
+}
+
+/* PAGE 4 – Valentine */
+.btns{
+  margin-top:22px;
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.btns button{
+  padding:10px 20px;
+  border-radius:24px;
+  border:none;
+  cursor:pointer;
+  font-size:16px;
+}
+#yesBtn{
+  background:crimson;
+  color:#fff;
+  box-shadow:0 0 14px rgba(255,0,90,.7);
+}
+#noBtn{
+  background:#555;
+  color:#fff;
+  position:relative;
+  transition:transform .2s ease;
+}
+#meme{
+  margin-top:16px;
+  max-width:220px;
+  border-radius:12px;
+}
+#finalMsg{
+  margin-top:12px;
+  font-size:16px;
+}
+h1{
+  font-size:22px;
+  line-height:1.5;
+}
+
+/* simple confetti hearts */
+.confetti-heart{
+  position:fixed;
+  width:14px;
+  height:14px;
+  pointer-events:none;
+  color:#ff4b6e;
+  animation:fallHeart 2.5s linear forwards;
+  z-index:9999;
+}
+@keyframes fallHeart{
+  0%{transform:translateY(-10vh) translateX(0) scale(1); opacity:1;}
+  100%{transform:translateY(110vh) translateX(20px) scale(0.8); opacity:0;}
+}
